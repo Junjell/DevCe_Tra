@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Personal GPS Tracker</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header><div><h1>Personal GPS Tracker</h1><p>Locations shared by your registered devices</p></div><button id="logoutBtn" class="secondary hidden">Sign out</button></header>
+<main>
+<section id="authPanel" class="panel">
+  <h2>Sign in</h2><p class="muted">Use the same account that you use in the mobile app.</p>
+  <form id="loginForm"><label>Email<input type="email" id="email" required autocomplete="username"></label><label>Password<input type="password" id="password" required autocomplete="current-password"></label><button type="submit">Sign in</button></form>
+  <p id="authMessage" role="status"></p>
+  <details><summary>Create a new account</summary><form id="registerForm"><label>Email<input type="email" id="newEmail" required></label><label>Password (12+ characters)<input type="password" id="newPassword" minlength="12" required></label><button type="submit" class="secondary">Create account</button></form></details>
+</section>
+<section id="dashboard" class="hidden">
+  <div class="stats"><article><span>Registered devices</span><strong id="deviceCount">0</strong></article><article><span>Sharing now</span><strong id="sharingCount">0</strong></article></div>
+  <div class="layout"><section class="panel"><div class="section-head"><h2>Your devices</h2><button id="refreshBtn" class="secondary">Refresh</button></div><div id="deviceList"></div></section>
+  <section class="panel map-panel"><h2>Latest shared locations</h2><div id="map"></div><p class="muted small">Markers show the latest uploaded location, not guaranteed live movement. Sharing can be stopped from the phone.</p></section></div>
+</section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/assets/app.js"></script>
+</body></html>
