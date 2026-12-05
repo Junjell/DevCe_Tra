@@ -1,28 +1,23 @@
 
-import { sql } from '../lib/db.js';
+const { sql, send, cors, method, fail } = require('../lib/http');
 
-export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    return res.status(405).json({
-      success: false,
-      message: 'Method not allowed'
-    });
-  }
+module.exports = async function handler(req, res) {
+  if (cors(req, res)) return;
+
+  if (!method(req, res, 'GET')) return;
 
   try {
-    const result = await sql`SELECT NOW() AS database_time`;
+    const rows = await sql()`
+      SELECT NOW() AS database_time
+    `;
 
-    return res.status(200).json({
+    send(res, 200, {
       success: true,
       message: 'Node.js successfully connected to PostgreSQL.',
-      database_time: result.rows[0].database_time
+      database_time: rows[0].database_time
     });
-  } catch (error) {
-    console.error('Database health check failed:', error);
 
-    return res.status(500).json({
-      success: false,
-      message: 'Database connection failed.'
-    });
+  } catch (error) {
+    fail(res, error);
   }
-}
+};
