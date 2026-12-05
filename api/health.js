@@ -21,3 +21,5 @@ module.exports = async function handler(req, res) {
     fail(res, error);
   }
 };
+
+// Added succefully
